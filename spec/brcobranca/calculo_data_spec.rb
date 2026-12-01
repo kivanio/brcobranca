@@ -17,6 +17,12 @@ RSpec.describe Brcobranca::CalculoData do
     expect((Date.parse '23/02/2025').fator_vencimento).to eq('1001')
   end
 
+  it 'Reinicia o fator em 1000 a cada 9.000 dias (segundo reinício em 14/10/2049)' do
+    expect((Date.parse '13/10/2049').fator_vencimento).to eq('9999')
+    expect((Date.parse '14/10/2049').fator_vencimento).to eq('1000')
+    expect((Date.parse '15/10/2049').fator_vencimento).to eq('1001')
+  end
+
   it 'Formata a data no padrão visual brasileiro' do
     expect((Date.parse '2008-02-01').to_s_br).to eq('01/02/2008')
     expect((Date.parse '2008-02-02').to_s_br).to eq('02/02/2008')
