@@ -25,10 +25,8 @@ module Brcobranca
     def fator_vencimento
       data_base = Date.parse '1997-10-07'
       fator_vencimento = Integer(self - data_base)
-      while fator_vencimento > 9999
-        data_base += 10_000
-        fator_vencimento = Integer(self - data_base) + 1000
-      end
+      # Após 9999 o fator recomeça em 1000 e se repete a cada 9.000 dias (1000..9999).
+      fator_vencimento = ((fator_vencimento - 1000) % 9000) + 1000 if fator_vencimento > 9999
       fator_vencimento.to_s
     end
 
