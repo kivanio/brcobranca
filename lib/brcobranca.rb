@@ -119,6 +119,7 @@ module Brcobranca
     autoload :Safra,         'brcobranca/boleto/safra'
     autoload :Citibank,      'brcobranca/boleto/citibank'
     autoload :Ailos,         'brcobranca/boleto/ailos'
+    autoload :Cresol,        'brcobranca/boleto/cresol'
 
     # Módulos para classes de template
     module Template
